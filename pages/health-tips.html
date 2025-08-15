@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Health Tips • Doc Virtual Clinic</title>
+<link rel="stylesheet" href="../assets/css/styles.css"/>
+<script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>Doc <span style="opacity:.7">Virtual</span> Clinic</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><a href="../index.html" class="">Home</a><a href="services.html" class="">Services</a><a href="doctors.html" class="">Doctors</a><a href="appointments.html" class="">Appointments</a><a href="health-tips.html" class="active">Health Tips</a><a href="chat.html" class="">Chat</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div>
+      <a class="btn ghost" href="appointments.html">Book</a>
+    </div>
+  </nav>
+  <main class="container">
+<section class="hero reveal show">
+  <div>
+    <div class="pill">🧠 Prevention first</div>
+    <h1>Simple tips that make a difference.</h1>
+    <p class="section-sub">Search, filter by tag, and get a fresh daily tip. Works offline.</p>
+  </div>
+  <div class="card"><div class="card-inner">
+    <div class="section-title">Today’s Focus</div>
+    <div id="daily-tip"></div>
+  </div></div>
+</section>
+
+<div class="card reveal">
+  <div class="card-inner">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+      <div class="section-title" style="font-size:18px">Browse Tips</div>
+      <button class="btn ghost" id="refresh">Shuffle</button>
+    </div>
+    <div class="filter-row">
+      <input id="q" class="input" placeholder="Search tips..."/>
+      <select id="tag" class="input">
+        <option value="">All tags</option>
+        <option value="general">General</option>
+        <option value="hydration">Hydration</option>
+        <option value="fitness">Fitness</option>
+        <option value="cardio">Cardio</option>
+        <option value="nutrition">Nutrition</option>
+        <option value="sleep">Sleep</option>
+        <option value="mental">Mental</option>
+        <option value="hygiene">Hygiene</option>
+        <option value="prevention">Prevention</option>
+        <option value="ergonomics">Ergonomics</option>
+        <option value="food-safety">Food Safety</option>
+        <option value="skin">Skin</option>
+        <option value="screening">Screening</option>
+      </select>
+    </div>
+    <div id="tips-list" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<div class="grid reveal" style="grid-template-columns:1fr 1fr">
+  <div class="card"><div class="card-inner">
+    <div class="section-title">Quick FAQ</div>
+    <p class="section-sub">General advice — not a substitute for professional care.</p>
+    <div class="tip"><div class="icon">❓</div><div><strong>How much water?</strong><div class="section-sub">6–8 glasses for most adults; adjust for heat/activity.</div></div></div>
+    <div class="tip" style="margin-top:10px"><div class="icon">❓</div><div><strong>Best sleep range?</strong><div class="section-sub">7–9 hours for adults; keep a consistent schedule.</div></div></div>
+  </div></div>
+
+  <div class="card"><div class="card-inner">
+    <div class="section-title">Emergency?</div>
+    <p class="section-sub">If you have severe symptoms (e.g., chest pain, breathing difficulty), seek urgent medical help immediately.</p>
+  </div></div>
+</div>
+
+<script src="../assets/js/health_tips.js"></script>
+<script>
+document.getElementById('refresh').addEventListener('click', ()=>{
+  localStorage.removeItem('dvc-daily-tip'); dailyTip();
+});
+</script>
+
+  </main>
+  <footer class="footer">
+    <div class="container">© 2025 Doc Virtual Clinic • All rights reserved.</div>
+  </footer>
+</body>
+</html>

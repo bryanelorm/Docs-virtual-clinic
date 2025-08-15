@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Chat • Doc Virtual Clinic</title>
+<link rel="stylesheet" href="../assets/css/styles.css"/>
+<script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>Doc <span style="opacity:.7">Virtual</span> Clinic</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><a href="../index.html" class="">Home</a><a href="services.html" class="">Services</a><a href="doctors.html" class="">Doctors</a><a href="appointments.html" class="">Appointments</a><a href="health-tips.html" class="">Health Tips</a><a href="chat.html" class="active">Chat</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div>
+      <a class="btn ghost" href="appointments.html">Book</a>
+    </div>
+  </nav>
+  <main class="container">
+<section class="hero reveal show">
+  <div>
+    <div class="pill">💬 Secure & local</div>
+    <h1>Doctor–Patient Chat (Offline)</h1>
+    <p class="section-sub">Messages stay on your device using <code>localStorage</code>. Toggle roles to simulate both sides.</p>
+  </div>
+  <div class="card"><div class="card-inner">
+    <div class="section-title">Features</div>
+    <div class="badges"><span class="badge">Role toggle</span><span class="badge">Export JSON</span><span class="badge">Clear history</span></div>
+  </div></div>
+</section>
+
+<div class="chat-wrap reveal">
+  <div class="role-toggle">
+    <div class="opt active" data-role="patient">Patient</div>
+    <div class="opt" data-role="doctor">Doctor</div>
+  </div>
+
+  <div id="chat-box" class="chat-box card"></div>
+
+  <div class="card">
+    <div class="card-inner" style="display:flex; gap:10px; align-items:flex-start">
+      <textarea id="msg" class="input" rows="3" style="flex:1" placeholder="Type as Patient..."></textarea>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <button id="send" class="btn primary">Send</button>
+        <button id="clear" class="btn ghost">Clear</button>
+        <button id="download" class="btn ghost">Export</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-inner">
+      <div class="section-title" style="font-size:18px">Export Preview</div>
+      <textarea id="export-json" class="input" rows="8" style="width:100%"></textarea>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/chat.js"></script>
+
+  </main>
+  <footer class="footer">
+    <div class="container">© 2025 Doc Virtual Clinic • All rights reserved.</div>
+  </footer>
+</body>
+</html>

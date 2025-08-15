@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Appointments • Doc Virtual Clinic</title>
+<link rel="stylesheet" href="../assets/css/styles.css"/>
+<script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>Doc <span style="opacity:.7">Virtual</span> Clinic</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><a href="../index.html" class="">Home</a><a href="services.html" class="">Services</a><a href="doctors.html" class="">Doctors</a><a href="appointments.html" class="active">Appointments</a><a href="health-tips.html" class="">Health Tips</a><a href="chat.html" class="">Chat</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div>
+      <a class="btn ghost" href="appointments.html">Book</a>
+    </div>
+  </nav>
+  <main class="container">
+<section class="hero reveal show">
+  <div>
+    <div class="pill">📅 Booking</div>
+    <h1>Book an appointment in minutes.</h1>
+    <p class="section-sub">This demo stores entries locally for privacy. We’ll show a success notice when captured.</p>
+  </div>
+  <div class="card"><div class="card-inner">
+    <div class="section-title">Popular Times</div>
+    <div class="badges"><span class="badge">Morning</span><span class="badge">Afternoon</span><span class="badge">Evening</span></div>
+  </div></div>
+</section>
+
+<div class="card reveal">
+  <div class="card-inner">
+    <form id="appt">
+      <div class="grid" style="grid-template-columns: 1fr 1fr">
+        <input class="input" name="name" placeholder="Full Name" required/>
+        <input class="input" name="phone" placeholder="Phone" required/>
+        <input class="input" name="email" type="email" placeholder="Email"/>
+        <select class="input" name="service" required>
+          <option value="">Select Service</option>
+          <option>General Consultation</option>
+          <option>Cardiology</option>
+          <option>Dermatology</option>
+          <option>Pediatrics</option>
+        </select>
+        <input class="input" name="date" type="date" required/>
+        <input class="input" name="time" placeholder="Preferred Time (e.g., 10:30)" required/>
+      </div>
+      <textarea class="input" name="notes" rows="4" style="width:100%; margin-top:10px" placeholder="Brief concern (optional)"></textarea>
+      <div style="display:flex; gap:10px; margin-top:12px">
+        <button type="submit" class="btn primary">Submit</button>
+        <button type="reset" class="btn ghost">Reset</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="card-inner">
+    <div class="section-title" style="font-size:18px">Your Last Booking (Local)</div>
+    <pre id="last-appt" style="white-space:pre-wrap"></pre>
+  </div>
+</div>
+
+<script>
+const KEY='dvc-appt-v1';
+document.getElementById('appt').addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(this).entries());
+  localStorage.setItem(KEY, JSON.stringify(data));
+  alert('Thank you! Appointment request saved locally.');
+  document.getElementById('last-appt').textContent = JSON.stringify(data, null, 2);
+  this.reset();
+});
+const saved = localStorage.getItem(KEY);
+if(saved){ document.getElementById('last-appt').textContent = JSON.stringify(JSON.parse(saved), null, 2); }
+</script>
+
+  </main>
+  <footer class="footer">
+    <div class="container">© 2025 Doc Virtual Clinic • All rights reserved.</div>
+  </footer>
+</body>
+</html>

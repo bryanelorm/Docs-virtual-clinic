@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Contact • Doc Virtual Clinic</title>
+<link rel="stylesheet" href="../assets/css/styles.css"/>
+<script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>Doc <span style="opacity:.7">Virtual</span> Clinic</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><a href="../index.html" class="">Home</a><a href="services.html" class="">Services</a><a href="doctors.html" class="">Doctors</a><a href="appointments.html" class="">Appointments</a><a href="health-tips.html" class="">Health Tips</a><a href="chat.html" class="">Chat</a><a href="about.html" class="">About</a><a href="contact.html" class="active">Contact</a></div>
+      <a class="btn ghost" href="appointments.html">Book</a>
+    </div>
+  </nav>
+  <main class="container">
+<section class="hero reveal show">
+  <div>
+    <div class="pill">📮 Get in touch</div>
+    <h1>Let’s talk.</h1>
+    <p class="section-sub">Send a message — stored locally on your device in this demo.</p>
+  </div>
+  <div class="card"><div class="card-inner">
+    <div class="section-title">Support Hours</div>
+    <div class="badges"><span class="badge">Mon–Fri</span><span class="badge">8:00–18:00</span></div>
+  </div></div>
+</section>
+
+<div class="card reveal">
+  <div class="card-inner">
+    <form id="contact-form">
+      <div class="grid" style="grid-template-columns: 1fr 1fr">
+        <input class="input" name="name" placeholder="Full Name" required/>
+        <input class="input" name="phone" placeholder="Phone" required/>
+        <input class="input" name="email" type="email" placeholder="Email"/>
+        <input class="input" name="subject" placeholder="Subject"/>
+      </div>
+      <textarea class="input" name="message" rows="5" style="width:100%; margin-top:10px" placeholder="Your message..."></textarea>
+      <div style="display:flex; gap:10px; margin-top:12px">
+        <button type="submit" class="btn primary">Send</button>
+        <button type="reset" class="btn ghost">Reset</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="card-inner">
+    <div class="section-title" style="font-size:18px">Last Message (Local)</div>
+    <pre id="last-msg" style="white-space:pre-wrap"></pre>
+  </div>
+</div>
+
+<script>
+const KEYC='dvc-contact-v1';
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(this).entries());
+  localStorage.setItem(KEYC, JSON.stringify(data));
+  alert('Message saved locally. (Demo only)');
+  document.getElementById('last-msg').textContent = JSON.stringify(data, null, 2);
+  this.reset();
+});
+const saved = localStorage.getItem(KEYC);
+if(saved){ document.getElementById('last-msg').textContent = JSON.stringify(JSON.parse(saved), null, 2); }
+</script>
+
+  </main>
+  <footer class="footer">
+    <div class="container">© 2025 Doc Virtual Clinic • All rights reserved.</div>
+  </footer>
+</body>
+</html>
